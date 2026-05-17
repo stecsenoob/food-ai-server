@@ -97,5 +97,86 @@ Return JSON only.
         }), 500
 
 
+@app.route("/analyze-barcode-product", methods=["POST"])
+def analyze_barcode_product():
+    try:
+        data = request.get_json(silent=True)
+
+        if not data:
+            return jsonify({
+                "error": "No JSON body provided"
+            }), 400
+
+        product_name = data.get("product_name", "Unknown product")
+        barcode = data.get("barcode", "")
+        grams = data.get("grams", 100)
+        calories = data.get("calories", 0)
+        protein_g = data.get("protein_g", 0)
+        carbs_g = data.get("carbs_g", 0)
+        fat_g = data.get("fat_g", 0)
+
+        prompt = f"""
+Analyze this barcode food product based on its nutrition data.
+
+Product data:
+- product_name: {product_name}
+- barcode: {barcode}
+- grams: {grams}
+- calories: {calories}
+- protein_g: {protein_g}
+- carbs_g: {carbs_g}
+- fat_g: {fat_g}
+
+Return ONLY valid JSON, without markdown, without explanation.
+
+Use this exact format:
+{{
+  "note": "nutrition insight (give info if it's healthy/unhealthy high in calories, fat, carbs or good source in protein and don't forget to name the food)"
+}}
+
+Important:
+- The note must be useful nutrition insight, not just a description.
+- Mention the product name.
+- Mention if it is high in calories, fat, carbs, or a good source of protein.
+- If it is a zero/diet/light drink, explain that it is low calorie but water is still the better everyday choice.
+- Be short and clear.
+- Use neutral wording.
+- Do not give medical advice.
+- Return JSON only.
+"""
+
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            input=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_text",
+                            "text": prompt
+                        }
+                    ]
+                }
+            ]
+        )
+
+        ai_text = response.output_text.strip()
+
+        try:
+            result_json = json.loads(ai_text)
+        except json.JSONDecodeError:
+            return jsonify({
+                "error": "AI did not return valid JSON",
+                "raw_response": ai_text
+            }), 500
+
+        return jsonify(result_json)
+
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
