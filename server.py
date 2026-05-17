@@ -54,15 +54,33 @@ Use this exact format:
   "carbs_g": number,
   "fat_g": number,
   "confidence": "low/medium/high",
-  "note": "short note"
+  "note": "short nutrition insight"
 }
 
-Important:
+Important rules:
 - Estimate the food type from the image.
 - Estimate quantity in grams.
-- Estimate nutrition values.
+- Estimate total nutrition values for the estimated quantity, not per 100g.
 - If the image is unclear, use confidence "low".
 - Nutrition values are estimates, not medical advice.
+
+Very important for the "note":
+- The note must be a short nutrition insight, NOT a visual description.
+- Do NOT describe what is visible in the image.
+- Do NOT write things like "three pieces on a plate" or "food is shown in the image".
+- The note should explain the nutrition meaning of the food.
+- Mention if the food is high in calories, high in carbs, high in fat, high in sugar if obvious, or has good protein.
+- Use neutral wording. Do not be too judgmental.
+- Avoid strict words like "healthy" or "unhealthy" unless it is phrased carefully.
+- Prefer phrases like "watch portion", "calorie-dense", "high in carbohydrates", "high in fat", "better as an occasional treat", "good protein source", "light option".
+
+Examples of good notes:
+- "Watch portion: This food is high in calories, carbs, and fat for the estimated quantity. It is better as an occasional treat if you are tracking calories."
+- "This meal provides a good amount of protein and moderate calories, which can make it a balanced option depending on your daily goals."
+- "This food is high in carbohydrates and can provide energy, but portion size matters if you are tracking calories."
+- "This drink is very low in calories, but water is still the better everyday choice."
+
+Return JSON only.
 """
 
         response = client.responses.create(
