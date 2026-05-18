@@ -54,7 +54,7 @@ Use this exact format:
   "carbs_g": number,
   "fat_g": number,
   "confidence": "low/medium/high",
-  "note": "nutrition insight (give info if it's healthy/unhealthy high in calories, fat, carbs or good source in protein and don't forget to name the food)"
+  "note": "nutrition insight (give info if it's healthy/unhealthy high in calories, fat, carbs or good source of protein and don't forget to name the food)"
 }
 
 Return JSON only.
@@ -131,17 +131,9 @@ Return ONLY valid JSON, without markdown, without explanation.
 
 Use this exact format:
 {{
-  "note": "nutrition insight (give info if it's healthy/unhealthy high in calories, fat, carbs or good source in protein and don't forget to name the food)"
+  "note": "nutrition insight (give info if it's healthy/unhealthy high in calories, fat, carbs or good source of protein and don't forget to name the food)"
 }}
 
-Important:
-- The note must be useful nutrition insight, not just a description.
-- Mention the product name.
-- Mention if it is high in calories, fat, carbs, or a good source of protein.
-- If it is a zero/diet/light drink, explain that it is low calorie but water is still the better everyday choice.
-- Be short and clear.
-- Use neutral wording.
-- Do not give medical advice.
 - Return JSON only.
 """
 
