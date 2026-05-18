@@ -54,7 +54,7 @@ Use this exact format:
   "carbs_g": number,
   "fat_g": number,
   "confidence": "low/medium/high",
-  "note": "Name the food and give nutrition insight. Tell the user if the food or drink is healthy or unhealthy. Tell the user if it's high in calories, carbs, fat or a good source of protein and don't mention the weight or numbers for the macro nutrients (example: 100g of spaghetti has 12.5 grams of protein)"
+  "note": "Start the sentense with the food/drink name (for example: Spaghetti is a carbohydrate-rich food...) and give nutrition insight. Tell the user if the food or drink is healthy or unhealthy. Tell the user if it's high in calories, carbs, fat or a good source of protein and don't mention the weight or numbers for the macro nutrients (example: 100g of spaghetti has 12.5 grams of protein)"
 }
 
 Return JSON only.
@@ -131,7 +131,7 @@ Return ONLY valid JSON, without markdown, without explanation.
 
 Use this exact format:
 {{
-  "note": "Name the food and give nutrition insight. Tell the user if the food or drink is healthy or unhealthy. Tell the user if it's high in calories, carbs, fat or a good source of protein and don't mention the weight or numbers for the macro nutrients (example: 100g of spaghetti has 12.5 grams of protein)"
+  "note": "Start the sentense with the food/drink name (for example: Spaghetti is a carbohydrate-rich food...) and give nutrition insight. Tell the user if the food or drink is healthy or unhealthy. Tell the user if it's high in calories, carbs, fat or a good source of protein and don't mention the weight or numbers for the macro nutrients (example: 100g of spaghetti has 12.5 grams of protein)"
 }}
 
 - Return JSON only.
